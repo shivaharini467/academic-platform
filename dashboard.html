@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>📘 Academic</h2>
+    <ul>
+      <li onclick="showSection('doubts')">Doubts</li>
+      <li onclick="showSection('planner')">Exam Planner</li>
+      <li onclick="showSection('resources')">Resources</li>
+      <button onclick="logout()">Logout</button>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+
+    <!-- Doubt Section -->
+    <div id="doubtsSection">
+      <h2>Post a Doubt</h2>
+
+      <input type="text" id="title" placeholder="Doubt Title">
+      <input type="text" id="subject" placeholder="Subject">
+      <textarea id="description" placeholder="Describe your doubt"></textarea>
+      <button onclick="postDoubt()">Post Doubt</button>
+
+      <h3>All Doubts</h3>
+      <div id="doubtList"></div>
+    </div>
+
+    <!-- Planner Section -->
+    <div id="plannerSection" style="display:none;">
+      <h2>Exam Planner</h2>
+
+      <input type="text" id="taskTitle" placeholder="Task Title">
+      <input type="date" id="taskDate">
+      <button onclick="addTask()">Add Task</button>
+
+      <div id="taskList"></div>
+    </div>
+    <!-- Resources Section -->
+<div id="resourcesSection" style="display:none;">
+  <h2>Study Resources</h2>
+
+  <input type="text" id="resourceTitle" placeholder="Resource Title">
+  <input type="text" id="resourceSubject" placeholder="Subject">
+  <input type="text" id="resourceLink" placeholder="Google Drive Link">
+  <button onclick="addResource()">Add Resource</button>
+
+  <div id="resourceList"></div>
+</div>
+  </div>
+
+</div>
+
+<script type="module" src="dashboard.js"></script>
+
+<script>
+function showSection(section) {
+  document.getElementById("doubtsSection").style.display =
+    section === "doubts" ? "block" : "none";
+
+  document.getElementById("plannerSection").style.display =
+    section === "planner" ? "block" : "none";
+
+  document.getElementById("resourcesSection").style.display =
+    section === "resources" ? "block" : "none";
+}
+</script>
+
+</body>
+</html>
